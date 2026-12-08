@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>منصة الشؤون التعليمية — الثانوية الثانية والعشرون</title><meta name="description" content="منصة رقمية موحّدة لتنظيم أعمال الأقسام التعليمية، وتيسير الوصول إلى الملفات والموارد، وتعزيز التكامل المؤسسي."/>
+<style>
+@font-face{font-family:"Thmanyah Sans";src:local("thmanyah sans Regular"),local("thmanyahsans-Regular"),local("thmanyah sans"),local("ثمانية سانس");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Text";src:local("thmanyah serif text Medium"),local("thmanyahseriftext-Medium"),local("thmanyah serif text Med");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Thmanyah Serif Display";src:local("thmanyah serif display Bold"),local("thmanyahserifdisplay-Bold"),local("thmanyah serif display");font-weight:700;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{--bg:#101526;--panel:#1a2237;--text:#f5f5fc;--muted:#aab6cf;--line:#35415b;--accent:#b9b8ff;--soft:#262d48;--hero:#202b54;--shadow:0 16px 40px #050a1b28;--action:#3e49a3;--action-text:#fff;--nav-bg:#141c31;--glow:#6972ce;
+margin:0;background:var(--bg);color:var(--text);font-family:"Thmanyah Sans","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+body[data-theme=light]{--bg:#f3f4fa;--panel:#fff;--text:#202744;--muted:#626d86;--line:#dce1ee;--accent:#5149a7;--soft:#eeedfa;--hero:#27345e;--shadow:0 12px 36px #1926470d;--action:#394479;--action-text:#fff;--nav-bg:#fff;--glow:#b9b8ff}
+.wrap{width:min(1480px,calc(100% - 64px));margin:auto}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand,.nav-actions{display:flex;align-items:center;gap:16px;min-width:0}
+.moe-logo-wrap{width:106px;height:68px;flex-shrink:0;background:#fff;border:1px solid #dde3f0;border-radius:14px;padding:8px}
+.moe-logo{width:100%;height:100%;display:block;object-fit:contain}
+.brand-copy{border-right:1px solid var(--line);padding-right:16px;min-width:0}
+.brand-copy strong,.brand-copy small{display:block}
+.brand-copy strong{font-size:18px;font-weight:800;line-height:1.4}
+.brand-copy small{font-size:12px;margin-top:4px;color:var(--muted)}
+.pill{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
+.pill:before{content:"";height:8px;width:8px;border-radius:50%;background:#7d8ef6;box-shadow:0 0 0 4px var(--soft)}
+.theme-toggle{display:flex;gap:9px;align-items:center;justify-content:center;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font:inherit;min-height:44px}
+.theme-label{font-size:12px;font-weight:600}.theme-icon{font-size:20px;line-height:1}
+.theme-toggle:hover{border-color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(230px,.7fr);gap:0;margin:28px 0 46px;border-radius:20px;overflow:hidden;background:linear-gradient(130deg,#192647 0%,#394479 78%,#66558b 130%);box-shadow:var(--shadow);color:white;position:relative}
+.hero-copy{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,4.5vw,70px);display:flex;flex-direction:column;justify-content:center;min-height:340px}
+.hero-copy:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 12% 30%,#b9b8ff20,transparent 48%),repeating-linear-gradient(135deg,transparent 0 46px,#ffffff08 47px 48px);mask-image:linear-gradient(to left,transparent,black)}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#e0e6ff}
+.tag:before{content:"";width:25px;height:3px;border-radius:10px;background:#b9b8ff}
+.hero h1{font-size:clamp(30px,4.1vw,59px);font-weight:900;line-height:1.32;margin:20px 0 16px;letter-spacing:-.04em}
+.hero h1 em{display:block;font-style:normal;font-size:.77em;line-height:1.5;color:#dedaff;font-weight:800}
+.hero p{max-width:680px;color:#e1e6fb;font-size:clamp(14px,1.4vw,17px);line-height:1.95;margin:0}
+.hero-side{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:29px 30px;background:linear-gradient(160deg,#152141ab,#111a34c9);border-right:1px solid #ffffff20;min-width:0}
+.hero-side:before{content:"";position:absolute;z-index:-1;width:330px;height:330px;border:1px solid #b9b8ff32;border-radius:50%;top:-145px;left:-70px;box-shadow:0 0 0 27px #b9b8ff0e,0 0 0 57px #b9b8ff0a,0 0 0 89px #b9b8ff08}
+.hero-side-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#c1cbe6;font-size:13px}
+.hero-symbol{width:48px;height:48px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff15;display:grid;place-items:center;flex-shrink:0}
+.hero-symbol svg{width:24px;height:24px}
+.hero-number{margin:24px 0 20px}
+.hero-number strong{display:block;font-size:clamp(64px,8vw,104px);font-weight:800;line-height:1;letter-spacing:-.075em;color:#fff}
+.hero-number span{display:block;font-size:18px;font-weight:700;color:#e7e8ff;margin-top:8px}
+.hero-side-foot{border-top:1px solid #ffffff25;padding-top:16px;color:#c1cbe6;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero-side-foot strong{color:white;font-size:13px;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:21px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.section-label{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:11px;letter-spacing:.02em;font-weight:700;margin-bottom:5px}
+.section-label:before{content:"";width:7px;height:7px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+.head h2{font-size:clamp(25px,2.5vw,34px);font-weight:850;margin:0;line-height:1.35}
+.head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.search-area{min-width:260px;width:min(390px,100%);display:flex;flex-direction:column;gap:7px}
+.search-area label{font-size:12px;color:var(--muted);font-weight:600}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search-wrap svg{position:absolute;right:15px;width:19px;height:19px;stroke:var(--muted);pointer-events:none}
+.search{width:100%;height:50px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:0 45px 0 14px;font:inherit;font-size:14px}
+.search::placeholder{color:var(--muted)}.search:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:block;position:relative;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:transform .22s,border-color .22s,box-shadow .22s}
+.pic{position:relative;aspect-ratio:3/1;overflow:hidden;background:#192647;border-radius:13px 13px 0 0}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic span{display:none}
+.meta{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:17px 18px 12px}
+.meta h3{font-size:19px;font-weight:800;line-height:1.45;margin:0}
+.meta p{margin:3px 0 0;font-size:12px;direction:ltr;text-align:right;color:var(--muted)}
+.index{display:grid;place-items:center;min-width:39px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--accent);font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;flex-shrink:0}
+.card-bottom{margin:0 18px;padding:12px 0 16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.drive-label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:600;direction:ltr}
+.drive-label svg{width:15px;height:15px;color:var(--muted);flex-shrink:0}
+.card-action{display:inline-flex;align-items:center;gap:10px;color:var(--action-text);background:var(--action);padding:8px 12px;border-radius:8px;font-size:12px;font-weight:650;white-space:nowrap;transition:background .2s}
+.card-action svg{width:14px;height:14px}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 40px #050a1b30}
+.card:hover .card-action{background:#5149a7}
+.empty{display:none;grid-column:1/-1;padding:44px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.credits{position:relative;margin:46px 0 25px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.credits:before{content:"";display:block;height:4px;background:linear-gradient(to left,#394479,#b9b8ff,#66558b)}
+.credits-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 24px 15px}
+.credits-title h3{margin:0;font-size:21px;font-weight:800}
+.credits-title small{font-size:11px;color:var(--muted)}
+.credits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 24px 24px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.credit{display:flex;align-items:center;gap:12px;min-width:0;padding:20px 18px}
+.credit+.credit{border-right:1px solid var(--line)}
+.credit-badge{display:grid;place-items:center;border-radius:12px;background:var(--soft);color:var(--accent);width:42px;height:42px;flex-shrink:0}
+.credit-badge svg{width:21px;height:21px}
+.credit span,.credit strong{display:block}.credit span{font-size:12px;color:var(--muted)}.credit strong{font-size:15px;line-height:1.6;margin-top:4px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+footer strong{color:var(--text);font-size:12px;font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(min-width:1450px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.wrap{width:calc(100% - 42px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pill{display:none}.hero{grid-template-columns:minmax(0,1.65fr) minmax(205px,.8fr)}.hero-side{padding:22px}.hero-copy{padding:36px}.credit{padding:15px 12px;gap:8px}.credit-badge{width:34px;height:34px}.credit-badge svg{width:18px;height:18px}}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}.site-nav{gap:10px;padding:13px 0}.brand,.nav-actions{gap:9px}.brand-copy{border:none;padding:0}.brand-copy strong{font-size:13px}.brand-copy small{font-size:10px}.moe-logo-wrap{width:64px;height:49px;padding:5px}.theme-label{display:none}.theme-toggle{width:43px;height:43px;padding:0}.hero{grid-template-columns:1fr;margin:18px 0 31px;border-radius:15px}.hero-copy{min-height:auto;padding:28px 23px 30px}.hero h1{font-size:clamp(29px,7.4vw,40px);margin:15px 0 12px}.hero p{font-size:14px}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-right:0;border-top:1px solid #ffffff20;padding:16px 23px}.hero-side-top{grid-column:2;grid-row:1;justify-content:center}.hero-side-top>span{display:none}.hero-number{grid-column:1;grid-row:1;margin:0;display:flex;align-items:center;gap:10px}.hero-number strong{font-size:43px}.hero-number span{font-size:15px;margin:0}.hero-side-foot{grid-column:1/-1;padding-top:11px}.head{align-items:stretch;flex-direction:column;gap:16px;margin-bottom:16px;padding-bottom:15px}.search-area{width:100%;min-width:0}.grid{grid-template-columns:1fr;gap:15px}.meta{padding:15px 16px 10px}.card-bottom{margin:0 16px;padding:10px 0 13px}.credits{margin-top:32px}.credits-title{padding:17px 16px 12px}.credits-grid{grid-template-columns:1fr;margin:0 16px 16px}.credit{padding:15px}.credit+.credit{border-right:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Thmanyah original installed families, with system fallback when unavailable. */
+.hero h1,.head h2,.credits-title h3,.meta h3,.brand-copy strong{font-family:"Thmanyah Serif Display","Thmanyah Sans","Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+.hero h1 em{font-weight:700}
+.hero p,.credit strong{font-family:"Thmanyah Serif Text","Thmanyah Sans","Segoe UI",Tahoma,Arial,sans-serif;font-weight:500}
+input,button,select,textarea{font-family:inherit}
+</style></head><body><div class="wrap">
+<nav class="site-nav">
+<div class="brand">
+<div class="moe-logo-wrap">
+<img alt="شعار وزارة التعليم" class="moe-logo" src="assets/ministry-logo.png"/>
+</div>
+<div class="brand-copy">
+<strong>منصة الشؤون التعليمية</strong>
+<small>الثانوية الثانية والعشرون</small>
+</div>
+</div>
+<div class="nav-actions">
+<div class="pill">16 قسمًا • وصول مباشر إلى Google Drive</div>
+<button aria-label="تبديل الوضع الليلي والنهاري" class="theme-toggle" id="themeToggle" title="تبديل الوضع" type="button">
+<span aria-hidden="true" class="theme-icon">☀</span>
+<span class="theme-label">الوضع النهاري</span>
+</button>
+</div>
+</nav>
+<header class="hero">
+<div class="hero-copy">
+<span class="tag">وزارة التعليم · العام الدراسي 1448 هـ</span>
+<h1>منصة الشؤون التعليمية<em>الثانوية الثانية والعشرون</em></h1>
+<p>منصة رقمية موحّدة لتنظيم أعمال الأقسام التعليمية، وتيسير الوصول إلى الملفات والموارد، وتعزيز التكامل المؤسسي.</p>
+</div>
+<div class="hero-side">
+<div class="hero-side-top"><span>دليل الأقسام التعليمية</span><div class="hero-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg></div></div>
+<div class="hero-number"><strong>16</strong><span>قسمًا تعليميًا</span></div>
+<div class="hero-side-foot"><span>بوابة رقمية موحّدة</span><strong>Google Drive</strong></div>
+</div>
+</header>
+<main><div class="head"><div><div class="section-label">دليل الأقسام</div><h2>الأقسام التعليمية</h2><p id="resultCount" role="status" aria-live="polite">عرض جميع الأقسام الـ16</p></div><div class="search-area"><label for="q">البحث عن قسم</label><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"/><path d="m16 16 5 5"/></svg><input aria-label="البحث عن قسم" class="search" id="q" placeholder="اكتب اسم القسم..." type="search"/></div></div></div><section class="grid" id="grid"><a class="card" data-name="الأحياء Biology" href="https://drive.google.com/drive/folders/1kFbakjeJXl0lsC1vuaHmidBqz_qOm6D0?usp=sharing" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الأحياء" loading="eager" decoding="async" width="1200" height="400" fetchpriority="high" src="assets/banners/biology.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الأحياء</h3><p>Biology</p></div><span class="index" aria-label="القسم 01">01</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الإدارة Administration" href="https://drive.google.com/drive/folders/1aN2pfdNGCG0uQugQbp9JfNNdwRSlh993?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الإدارة" loading="eager" decoding="async" width="1200" height="400" fetchpriority="high" src="assets/banners/administration.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الإدارة</h3><p>Administration</p></div><span class="index" aria-label="القسم 02">02</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الاقتصاد المنزلي Home Economics" href="https://drive.google.com/drive/folders/1dxjC1RvNqabVb42gSOPh3oqF47PWWe9x?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الاقتصاد المنزلي" loading="eager" decoding="async" width="1200" height="400" fetchpriority="high" src="assets/banners/home-economics.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الاقتصاد المنزلي</h3><p>Home Economics</p></div><span class="index" aria-label="القسم 03">03</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الاجتماعيات Social Studies" href="https://drive.google.com/drive/folders/1-xbwLrQgjIsmQhCvoJu2lzd7AQ9-VNhl?usp=sharing" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الاجتماعيات" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/social-studies.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الاجتماعيات</h3><p>Social Studies</p></div><span class="index" aria-label="القسم 04">04</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="التربية البدنية Physical Education" href="https://drive.google.com/drive/folders/18v8ta5OPC-EifFGuA0iDu2IQdNYmiRbO?usp=sharing" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم التربية البدنية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/physical-education.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>التربية البدنية</h3><p>Physical Education</p></div><span class="index" aria-label="القسم 05">05</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="التربية الفنية Art Education" href="https://drive.google.com/drive/folders/1y2bXRiRbiA4XlQ8Ux7okdawVsbYfJh5a?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم التربية الفنية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/art-education.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>التربية الفنية</h3><p>Art Education</p></div><span class="index" aria-label="القسم 06">06</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="المهارات الرقمية Digital Skills" href="https://drive.google.com/drive/folders/13oHM0CYtvWYPiwH27F3VA_oP29XBO0Pk?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم المهارات الرقمية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/digital-skills.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>المهارات الرقمية</h3><p>Digital Skills</p></div><span class="index" aria-label="القسم 07">07</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الدراسات الإسلامية Islamic Studies" href="https://drive.google.com/drive/folders/1O5gItO5H4IWCdpS-wZxRlgKww2EWo9FQ?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الدراسات الإسلامية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/islamic-studies.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الدراسات الإسلامية</h3><p>Islamic Studies</p></div><span class="index" aria-label="القسم 08">08</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الرياضيات Mathematics" href="https://drive.google.com/drive/folders/16sIMeVlGcUV1tLBcVCJiPLB-KpggjDTP?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الرياضيات" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/mathematics.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الرياضيات</h3><p>Mathematics</p></div><span class="index" aria-label="القسم 09">09</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الفيزياء Physics" href="https://drive.google.com/drive/folders/1QB7PxqYK9yRYG6fWyJ9fdReIkHmtmvd9?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الفيزياء" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/physics.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الفيزياء</h3><p>Physics</p></div><span class="index" aria-label="القسم 10">10</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="الكيمياء Chemistry" href="https://drive.google.com/drive/folders/1IxsrYDw7U-b5T4zg4dcQdZt0kmudXoFa?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم الكيمياء" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/chemistry.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>الكيمياء</h3><p>Chemistry</p></div><span class="index" aria-label="القسم 11">11</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="اللغة الإنجليزية English" href="https://drive.google.com/drive/folders/1w82s82AXZNsFI-XUCO3YakhRK5XKVf8V?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم اللغة الإنجليزية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/english.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>اللغة الإنجليزية</h3><p>English</p></div><span class="index" aria-label="القسم 12">12</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="اللغة العربية Arabic" href="https://drive.google.com/drive/folders/1O6-zv3JXAcLGXCTHFvWYHxJzYJHFncJD?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم اللغة العربية" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/arabic.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>اللغة العربية</h3><p>Arabic</p></div><span class="index" aria-label="القسم 13">13</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="المكتبات Libraries" href="https://drive.google.com/drive/folders/1bNpenzwUJe1M7zBm5GoK30uQxRyv-9-n?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم المكتبات" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/libraries.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>المكتبات</h3><p>Libraries</p></div><span class="index" aria-label="القسم 14">14</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="علم الاجتماع Sociology" href="https://drive.google.com/drive/folders/1s9MIpWDElkK9Mu0iM2dtB7y6YLZ8oSmD?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم علم الاجتماع" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/sociology.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>علم الاجتماع</h3><p>Sociology</p></div><span class="index" aria-label="القسم 15">15</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><a class="card" data-name="علم النفس Psychology" href="https://drive.google.com/drive/folders/1D_me8F0oja2RNkGW2eK9YKdBTqOcvafx?usp=drive_link" rel="noopener noreferrer" target="_blank">
+<div class="pic"><img alt="بنر قسم علم النفس" loading="eager" decoding="async" width="1200" height="400" src="assets/banners/psychology.webp"/><span>فتح ملفات القسم ↗</span></div>
+<div class="meta"><div><h3>علم النفس</h3><p>Psychology</p></div><span class="index" aria-label="القسم 16">16</span></div>
+<div class="card-bottom"><span class="drive-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg> Google Drive</span><span class="card-action">فتح ملفات القسم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></div></a><div class="empty" id="empty" role="status">لا يوجد قسم مطابق للبحث.</div></section></main>
+<section class="credits"><div class="credits-title"><h3>إعداد وإشراف</h3><small>منصة الشؤون التعليمية</small></div><div class="credits-grid"><div class="credit"><div class="credit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><div><span>إعداد</span><strong>أ. بدرية حمدان الفارسي</strong></div></div><div class="credit"><div class="credit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><div><span>وكيلة الشؤون التعليمية</span><strong>أ. سالمة العبسي</strong></div></div><div class="credit"><div class="credit-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></div><div><span>مديرة المدرسة</span><strong>أ. ابتسام سعود الثقفي</strong></div></div></div></section>
+<footer><strong>منصة الشؤون التعليمية — الثانوية الثانية والعشرون</strong><span>واجهة رقمية موحّدة للوصول إلى ملفات الأقسام</span></footer></div>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+const norm=t=>t.toLowerCase().normalize('NFKD').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u065F]/g,'').trim();
+q.addEventListener('input',()=>{let n=0,s=norm(q.value);cards.forEach(c=>{let ok=norm(c.dataset.name).includes(s);c.style.display=ok?'block':'none';if(ok)n++});empty.style.display=n?'none':'block';document.getElementById('resultCount').textContent=s?('نتائج البحث: '+n+' من '+cards.length+' قسمًا'):('عرض جميع الأقسام الـ'+cards.length)});
+
+const themeToggle=document.getElementById('themeToggle');
+const themeIcon=themeToggle?.querySelector('.theme-icon');
+const themeLabel=themeToggle?.querySelector('.theme-label');
+
+function applyTheme(theme){
+  document.body.setAttribute('data-theme',theme);
+  try{localStorage.setItem('schoolPortalTheme',theme)}catch(e){}
+  if(themeIcon) themeIcon.textContent=theme==='light'?'☾':'☀';
+  if(themeLabel) themeLabel.textContent=theme==='light'?'الوضع الليلي':'الوضع النهاري';
+  if(themeToggle) themeToggle.setAttribute('aria-pressed',theme==='light'?'true':'false');
+}
+let savedTheme;try{savedTheme=localStorage.getItem('schoolPortalTheme')}catch(e){}
+const preferredTheme=savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+applyTheme(preferredTheme);
+themeToggle?.addEventListener('click',()=>applyTheme(document.body.getAttribute('data-theme')==='light'?'dark':'light'));
+
+</script></body></html>
